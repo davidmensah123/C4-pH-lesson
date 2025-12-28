@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pH Scale & Neutralisation - STEMatrix Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        
+        .beaker-liquid {
+            transition: background-color 0.7s ease-in-out, height 0.5s ease;
+        }
+
+        /* Highlight pH 7 Liquid Pulsing */
+        .neutral-pulse {
+            animation: neutral-glow 2s infinite ease-in-out;
+        }
+
+        @keyframes neutral-glow {
+            0%, 100% { opacity: 1; filter: brightness(1); }
+            50% { opacity: 0.9; filter: brightness(1.1); }
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 12px;
+            cursor: pointer;
+            background: linear-gradient(to right, #ef4444, #ed6d3d, #f39221, #f9bc26, #fff100, #d1db3a, #8dc63f, #10b981, #009a60, #00939b, #0087cb, #10499e, #3e4198, #642e91);
+            border-radius: 10px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 28px;
+            width: 28px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 3px solid #0f172a;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Global Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 py-3 px-6 shadow-sm">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2 text-emerald-600">
+                <i data-lucide="microscope" class="w-6 h-6"></i>
+                <span class="font-black uppercase tracking-tighter">STEMatrix Education</span>
+            </div>
+            <div class="flex gap-8 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                <a href="#intro" class="hover:text-emerald-600 transition">Theory</a>
+                <a href="#simulation" class="hover:text-emerald-600 transition">Simulation</a>
+                <a href="#math" class="hover:text-emerald-600 transition">Logarithms</a>
+                <a href="#progress" class="hover:text-emerald-600 transition">Progress Check</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="bg-slate-900 text-white py-16 px-6 shadow-lg text-center relative overflow-hidden">
+        <div class="max-w-3xl mx-auto relative z-10">
+            <h1 class="text-5xl font-extrabold tracking-tight mb-2">pH Scale & Neutralisation</h1>
+            <p class="text-emerald-400 font-black uppercase tracking-[0.3em] text-sm mb-6">STEMatrix Education</p>
+            <p class="text-xl opacity-70 max-w-xl mx-auto font-light leading-relaxed">
+                Interactively quantifying Hydrogen ion concentration through advanced chemical analysis.
+            </p>
+        </div>
+        <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl"></div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-24">
+        
+        <!-- Section: Theory Context -->
+        <section id="intro" class="scroll-mt-24 space-y-12">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-center">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-slate-800 uppercase tracking-tight">
+                        <i data-lucide="book-open" class="w-8 h-8 text-emerald-500"></i> Expert Terminology
+                    </h2>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-1.5 bg-slate-50 rounded-lg text-slate-600 font-bold text-xs border border-slate-200 uppercase tracking-wider">pH Scale</span>
+                        <span class="px-4 py-1.5 bg-slate-50 rounded-lg text-slate-600 font-bold text-xs border border-slate-200 uppercase tracking-wider">Universal Indicator</span>
+                        <span class="px-4 py-1.5 bg-slate-50 rounded-lg text-slate-600 font-bold text-xs border border-slate-200 uppercase tracking-wider">Logarithm</span>
+                        <span class="px-4 py-1.5 bg-slate-50 rounded-lg text-slate-600 font-bold text-xs border border-slate-200 uppercase tracking-wider">pH Meter</span>
+                    </div>
+                </div>
+                <div class="bg-emerald-600 p-8 rounded-3xl text-white shadow-xl flex items-center gap-6">
+                    <div class="bg-white/20 p-5 rounded-2xl shadow-inner"><i data-lucide="zap" class="w-10 h-10"></i></div>
+                    <div>
+                        <h3 class="text-2xl font-bold tracking-tight">The H⁺ Metric</h3>
+                        <p class="opacity-90 text-sm leading-relaxed mb-0">
+                            pH quantifies <strong>Hydrogen ion (H⁺)</strong> activity. A higher H⁺ concentration results in a lower numerical pH value, representing a highly <strong>acidic</strong> environment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Simulation -->
+        <section id="simulation" class="scroll-mt-24">
+            <div class="bg-white p-12 rounded-[3rem] shadow-xl border border-slate-200">
+                <div class="mb-12 text-center max-w-2xl mx-auto">
+                    <h2 class="text-4xl font-black mb-4 tracking-tight uppercase">Laboratory Simulator</h2>
+                    <p class="text-slate-500 text-lg">Compare transitions between <span class="text-red-600 font-bold">Strong Acids</span> and <span class="text-indigo-800 font-bold">Strong Alkalis</span>.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <!-- Visual Lab Station -->
+                    <div class="bg-slate-50 rounded-[2rem] p-10 border border-slate-100 min-h-[500px] flex flex-col items-center justify-center relative shadow-inner">
+                        <!-- Digital Display -->
+                        <div id="meter-container" class="absolute top-8 bg-slate-900 border-4 border-slate-800 rounded-2xl p-6 w-56 shadow-2xl z-20 text-center transition-all duration-500">
+                            <div class="text-[10px] text-emerald-400 font-black tracking-[0.3em] mb-2 uppercase">SENSOR VALUE</div>
+                            <div class="bg-emerald-950/50 rounded-lg flex items-center justify-center py-4 border border-emerald-500/30">
+                                <span id="probe-display" class="font-mono text-5xl text-emerald-400 font-bold tabular-nums tracking-tighter">7.0</span>
+                            </div>
+                        </div>
+
+                        <div class="relative mt-24">
+                            <!-- Beaker -->
+                            <div class="relative w-56 h-64 border-8 border-white/60 border-t-0 rounded-b-[3rem] bg-white/20 backdrop-blur-md z-10 shadow-2xl flex items-end overflow-hidden">
+                                <div id="beaker-liquid" class="beaker-liquid w-full" style="height: 75%; background-color: #10b981;">
+                                    <div class="absolute top-0 left-0 right-0 h-6 bg-white/20 -mt-3 blur-md"></div>
+                                </div>
+                            </div>
+                            <!-- Probing Tool -->
+                            <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-5 h-64 bg-slate-800 rounded-full z-20 shadow-xl border-t-8 border-slate-700">
+                                <div class="absolute bottom-0 w-8 h-8 -left-1.5 bg-emerald-400/20 rounded-full blur-md"></div>
+                            </div>
+                        </div>
+
+                        <div class="mt-12">
+                            <div id="type-label" class="px-8 py-3 rounded-full font-black text-lg shadow-lg border-2 uppercase tracking-widest transition-all duration-500">
+                                Neutral Benchmark
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lab Controls -->
+                    <div class="space-y-12">
+                        <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm relative">
+                            <label class="flex items-center gap-2 text-xs font-black text-slate-400 mb-6 uppercase tracking-widest">
+                                <i data-lucide="mouse-pointer-2" class="w-4 h-4 text-emerald-500"></i> Manual Override
+                            </label>
+                            
+                            <div id="ph-button-grid" class="grid grid-cols-7 gap-2 mb-10">
+                                <!-- Generated -->
+                            </div>
+
+                            <div class="relative mb-8">
+                                <input id="ph-slider" type="range" min="1" max="14" step="1" value="7" class="w-full h-3 appearance-none cursor-pointer">
+                                <div class="absolute left-0 top-full mt-4 text-[10px] font-black text-red-600">STRONG ACID</div>
+                                <div class="absolute left-1/2 top-full -translate-x-1/2 mt-4 text-[10px] font-black text-emerald-600 uppercase tracking-widest">Neutral (7)</div>
+                                <div class="absolute right-0 top-full mt-4 text-[10px] font-black text-indigo-800">STRONG ALKALI</div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-emerald-50 border-l-4 border-emerald-500 rounded-xl">
+                            <p id="context-text" class="text-sm text-emerald-800 font-medium mb-0 italic leading-relaxed">
+                                "The pH scale reaches equilibrium at 7.0, the benchmark for pure water neutrality."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Math -->
+        <section id="math" class="scroll-mt-24 space-y-8">
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+                <div class="bg-slate-900 rounded-[3rem] p-12 text-white flex flex-col justify-center relative overflow-hidden">
+                    <i data-lucide="calculator" class="absolute -right-12 -bottom-12 w-64 h-64 opacity-5"></i>
+                    <h3 class="text-4xl font-black mb-6 text-emerald-500 leading-tight uppercase tracking-tight">Logarithmic Scale</h3>
+                    <p class="text-xl text-slate-300 mb-10 leading-relaxed font-light">
+                        A shift of <strong>1 pH unit</strong> equates to a <strong>10-fold difference</strong> in H⁺ concentration.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="bg-white/5 p-6 rounded-3xl border border-white/10 flex items-center justify-between group hover:bg-white/10 transition-colors">
+                            <div class="flex flex-col">
+                                <span class="text-xs font-black uppercase tracking-widest text-red-400 mb-1">Acidity (pH Down)</span>
+                                <span class="text-lg font-bold text-white tracking-tight">pH -1</span>
+                            </div>
+                            <div class="text-2xl font-black text-red-400">Conc. × 10</div>
+                        </div>
+                        <div class="bg-white/5 p-6 rounded-3xl border border-white/10 flex items-center justify-between group hover:bg-white/10 transition-colors">
+                            <div class="flex flex-col">
+                                <span class="text-xs font-black uppercase tracking-widest text-emerald-400 mb-1">Alkalinity (pH Up)</span>
+                                <span class="text-lg font-bold text-white tracking-tight">pH +1</span>
+                            </div>
+                            <div class="text-2xl font-black text-emerald-400">Conc. ÷ 10</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[3rem] p-12 border border-slate-200 shadow-sm space-y-8">
+                    <h3 class="text-3xl font-black text-slate-800 tracking-tight">Worked Applications</h3>
+                    
+                    <div class="p-8 bg-emerald-50 rounded-3xl border border-emerald-100">
+                        <p class="text-sm font-black text-emerald-700 mb-4 uppercase tracking-widest">Case 01</p>
+                        <p class="text-lg text-slate-700 mb-4 font-bold leading-tight">Shift: pH 5 &rarr; pH 3</p>
+                        <div class="font-mono text-emerald-600 bg-white p-4 rounded-xl border border-emerald-200 text-lg leading-relaxed">
+                            Shift: 2 units<br />
+                            Factor: 10² = 100<br />
+                            <span class="font-black text-slate-900">Result: 100x Concentration Increase</span>
+                        </div>
+                    </div>
+
+                    <div class="p-8 bg-slate-50 rounded-3xl border border-slate-200">
+                        <p class="text-sm font-black text-slate-400 mb-4 uppercase tracking-widest">Case 02</p>
+                        <p class="text-lg text-slate-700 mb-4 font-bold leading-tight">Init: 1×10⁻³M (pH 1). New Conc at pH 4?</p>
+                        <div class="font-mono text-slate-500 bg-white p-4 rounded-xl border border-slate-200 text-lg leading-relaxed">
+                            Shift: +3 units (1000x dilution)<br />
+                            Calc: (1×10⁻³M) / 1000<br />
+                            <span class="font-black text-emerald-600">Result: 1 × 10⁻⁶ M</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Progress Check -->
+        <section id="progress" class="scroll-mt-24 space-y-12 pb-32">
+            <h2 class="text-4xl font-black mb-4 text-center justify-center uppercase tracking-tight">Progress Check</h2>
+            <div id="tasks-container" class="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
+                <!-- Generated -->
+            </div>
+        </section>
+    </main>
+
+    <!-- STEMatrix Footer -->
+    <footer class="bg-slate-900 text-slate-500 py-12 px-6 border-t-4 border-emerald-500">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2 text-white">
+                <i data-lucide="microscope" class="w-6 h-6 text-emerald-500"></i>
+                <span class="font-black text-xl tracking-tighter uppercase tracking-widest">STEMatrix Education</span>
+            </div>
+            <p class="text-xs font-bold uppercase tracking-[0.3em]">Scientific Laboratory Learning Module</p>
+        </div>
+    </footer>
+
+    <script>
+        const phColors = [
+            '#e61d2d', '#ed6d3d', '#f39221', '#f9bc26', '#fff100', '#d1db3a', '#8dc63f', 
+            '#10b981', '#009a60', '#00939b', '#0087cb', '#10499e', '#3e4198', '#642e91'
+        ];
+
+        const checkData = [
+            { id: 'p1', q: "Calculate concentration change: pH 2 to pH 4.", ans: "100x Decrease" },
+            { id: 'p2', q: "Calculate concentration change: pH 5 to pH 2.", ans: "1,000x Increase" },
+            { id: 'p3', q: "Molarity at pH 4 starting from 1×10⁻³M (pH 1)?", ans: "1 × 10⁻⁶M" },
+            { id: 'p4', q: "Concentration increases 100x. Resulting pH change?", ans: "-2 Units (Decrease)" }
+        ];
+
+        window.onload = () => {
+            initSimulation();
+            initProgressTasks();
+            lucide.createIcons();
+        };
+
+        function initSimulation() {
+            const grid = document.getElementById('ph-button-grid');
+            const slider = document.getElementById('ph-slider');
+
+            for (let i = 1; i <= 14; i++) {
+                const btn = document.createElement('button');
+                btn.className = `aspect-square rounded-xl font-black text-[10px] transition-all hover:scale-110 shadow-sm opacity-60 ph-btn-${i}`;
+                if (i === 7) btn.classList.add('border-4', 'border-slate-900', 'scale-110', 'opacity-100');
+                btn.style.backgroundColor = phColors[i - 1];
+                btn.style.color = (i < 3 || i > 10) ? 'white' : 'black';
+                btn.innerText = i;
+                btn.onclick = () => updateLabState(i);
+                grid.appendChild(btn);
+            }
+
+            slider.oninput = (e) => updateLabState(parseInt(e.target.value));
+            updateLabState(7);
+        }
+
+        function updateLabState(val) {
+            const liquid = document.getElementById('beaker-liquid');
+            const probe = document.getElementById('probe-display');
+            const label = document.getElementById('type-label');
+            const slider = document.getElementById('ph-slider');
+            const meter = document.getElementById('meter-container');
+            const contextText = document.getElementById('context-text');
+
+            liquid.style.backgroundColor = phColors[val - 1];
+            probe.innerText = val.toFixed(1);
+            slider.value = val;
+
+            if (val === 7) {
+                liquid.classList.add('neutral-pulse');
+                label.className = "px-8 py-3 rounded-full font-black text-lg shadow-lg border-4 bg-emerald-100 text-emerald-700 border-emerald-500 uppercase tracking-widest transition-all scale-110";
+                label.innerText = "Neutral Benchmark";
+                meter.classList.add('ring-4', 'ring-emerald-500/50');
+                contextText.innerText = "The pH scale reaches equilibrium at 7.0. Pure water is the metric for neutrality.";
+            } else {
+                liquid.classList.remove('neutral-pulse');
+                meter.classList.remove('ring-4', 'ring-emerald-500/50');
+                
+                let type = "";
+                let colorClass = "";
+                let msg = "";
+
+                if (val <= 2) {
+                    type = "Strong Acid";
+                    colorClass = "bg-red-600 text-white border-red-900";
+                    msg = "Strong acids dissociate completely, maximizing H⁺ ion concentration.";
+                } else if (val <= 6) {
+                    type = "Weak Acid";
+                    colorClass = "bg-orange-50 text-orange-600 border-orange-300";
+                    msg = "Weak acids (like ethanoic acid) only partially dissociate in water.";
+                } else if (val >= 12) {
+                    type = "Strong Alkali";
+                    colorClass = "bg-indigo-900 text-white border-indigo-950";
+                    msg = "Strong alkalis result in maximum hydroxide ion (OH⁻) concentrations.";
+                } else if (val >= 8) {
+                    type = "Weak Alkali";
+                    colorClass = "bg-blue-50 text-blue-600 border-blue-300";
+                    msg = "Weak alkalis result in lower hydroxide concentrations relative to strong bases.";
+                }
+
+                label.className = `px-8 py-3 rounded-full font-black text-lg shadow-sm border-2 uppercase tracking-widest transition-all ${colorClass}`;
+                label.innerText = type;
+                contextText.innerText = msg;
+            }
+
+            document.querySelectorAll('#ph-button-grid button').forEach((b, idx) => {
+                const currentVal = idx + 1;
+                if (currentVal === val) {
+                    b.classList.add('opacity-100', 'scale-125', 'z-10');
+                    if(currentVal !== 7) b.classList.add('ring-4', 'ring-emerald-400');
+                } else {
+                    b.classList.remove('opacity-100', 'scale-125', 'z-10', 'ring-4', 'ring-emerald-400');
+                    if(currentVal === 7) b.classList.add('opacity-100');
+                }
+            });
+        }
+
+        function initProgressTasks() {
+            const container = document.getElementById('tasks-container');
+            checkData.forEach((task, idx) => {
+                const taskEl = document.createElement('div');
+                taskEl.className = "bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-200 flex flex-col hover:border-emerald-200 transition-colors";
+                taskEl.innerHTML = `
+                    <div class="flex gap-4 mb-6">
+                        <span class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-sm shrink-0 border border-emerald-100">${idx + 1}</span>
+                        <p class="font-black text-slate-800 leading-tight">${task.q}</p>
+                    </div>
+                    <div class="mt-auto space-y-3">
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="Value..." class="flex-grow px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none transition text-sm font-bold">
+                            <button onclick="revealProgress('${task.id}')" class="px-6 py-3 bg-emerald-600 text-white rounded-2xl font-black hover:bg-emerald-700 transition text-xs uppercase tracking-widest">Verify</button>
+                        </div>
+                        <div id="progress-${task.id}" class="hidden p-4 bg-emerald-50 border border-emerald-100 rounded-2xl text-sm text-emerald-800 animate-in fade-in">
+                            <p class="font-black mb-1 text-[10px] uppercase opacity-50">Scientific Benchmark</p>
+                            <p class="font-bold">${task.ans}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(taskEl);
+            });
+        }
+
+        function revealProgress(id) {
+            document.getElementById(`progress-${id}`).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
